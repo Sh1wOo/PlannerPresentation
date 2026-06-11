@@ -1,0 +1,10 @@
+export { default as Slide01Title } from "./Slide01Title";
+export { default as Slide02Problem } from "./Slide02Problem";
+export { default as Slide03Goals } from "./Slide03Goals";
+export { default as Slide04Stack } from "./Slide04Stack";
+export { default as Slide05Arch } from "./Slide05Arch";
+export { default as Slide06Demo } from "./Slide06Demo";
+export { default as Slide07Code } from "./Slide07Code";
+export { default as Slide08Launch } from "./Slide08Launch";
+export { default as Slide09Conclusion } from "./Slide09Conclusion";
+export { default as Slide10Thanks } from "./Slide10Thanks";

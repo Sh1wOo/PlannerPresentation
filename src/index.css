@@ -1,0 +1,79 @@
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a14; --bg-deep: #05050e; --surface: #12121f;
+  --text: #f0eeff; --text-secondary: #b8b0d8; --text-muted: #6d65a0;
+  --accent1: #7c5cfc; --accent2: #c084fc; --accent3: #38bdf8;
+  --glass-bg: rgba(124,92,252,0.07); --glass-border: rgba(124,92,252,0.18);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+html, body, #root { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow: hidden; }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+@keyframes float-slow {
+  0%{transform:translate(0,0) scale(1);} 25%{transform:translate(55px,-45px) scale(1.1);}
+  50%{transform:translate(-38px,38px) scale(0.92);} 75%{transform:translate(44px,18px) scale(1.07);}
+  100%{transform:translate(0,0) scale(1);}
+}
+@keyframes float-drift {
+  0%{transform:translate(0,0) scale(1) rotate(0deg);}
+  33%{transform:translate(-48px,-55px) scale(1.13) rotate(3deg);}
+  66%{transform:translate(38px,28px) scale(0.9) rotate(-2deg);}
+  100%{transform:translate(0,0) scale(1) rotate(0deg);}
+}
+@keyframes shimmer { 0%{background-position:-200% 0;} 100%{background-position:200% 0;} }
+@keyframes glow-pulse {
+  0%,100%{text-shadow:0 0 22px rgba(124,92,252,.55),0 0 44px rgba(124,92,252,.22);}
+  50%{text-shadow:0 0 34px rgba(124,92,252,.9),0 0 68px rgba(124,92,252,.38);}
+}
+@keyframes scanline { 0%{transform:translateY(-100%);} 100%{transform:translateY(100vh);} }
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent2), var(--accent1), var(--accent3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.shimmer-text {
+  background: linear-gradient(90deg,#f0eeff 0%,#c084fc 40%,#7c5cfc 60%,#f0eeff 100%);
+  background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; animation: shimmer 5s linear infinite;
+}
+.glow-pulse { animation: glow-pulse 3.5s ease-in-out infinite; }
+.glass-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 14px; backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(.25,.46,.45,.94), box-shadow 0.3s;
+}
+.glass-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(124,92,252,.25); }
+.tech-pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(124,92,252,.1); border: 1px solid rgba(124,92,252,.22);
+  border-radius: 30px; padding: .45rem 1rem; font-size: .82rem; font-weight: 600;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.tech-pill:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 4px 20px rgba(124,92,252,.3); border-color: rgba(192,132,252,.5); }
+.screen-frame { border: 1px solid rgba(124,92,252,.3); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .4s; }
+.screen-frame:hover { transform: scale(1.02) rotate(-0.5deg); }
+.arch-box {
+  background: rgba(124,92,252,.1); border: 1px solid rgba(124,92,252,.28);
+  border-radius: 10px; padding: .5rem 1rem; text-align: center;
+  font-size: .8rem; font-weight: 600; color: #d4c8ff; white-space: nowrap;
+  transition: transform .3s, box-shadow .3s;
+}
+.arch-box:hover { transform: translateY(-3px); box-shadow: 0 0 18px rgba(124,92,252,.35); }
+.check-item { display: flex; align-items: flex-start; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid rgba(124,92,252,.1); }
+.badge {
+  display: inline-block; background: rgba(124,92,252,.12);
+  border: 1px solid rgba(124,92,252,.3); border-radius: 30px;
+  padding: .3rem 1rem; font-size: .72rem; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--accent1); margin-bottom: .9rem;
+}
+.code-block {
+  background: rgba(5,5,14,.9); border: 1px solid rgba(124,92,252,.22);
+  border-radius: 12px; padding: 1rem 1.4rem; font-family: var(--font-mono);
+  font-size: clamp(.58rem,1vw,.8rem); line-height: 1.7; color: #c8c0f0; overflow-x: auto;
+}
+.terminal { background: #05050e; border: 1px solid rgba(124,92,252,.2); border-radius: 12px; font-family: var(--font-mono); font-size: clamp(.6rem,1vw,.78rem); line-height: 1.8; overflow: hidden; }
+/* reveal — initial state; GSAP animates these */
+.reveal { opacity: 0; transform: translateY(22px); }
