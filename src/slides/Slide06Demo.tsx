@@ -37,18 +37,18 @@ interface LightboxProps {
 }
 
 const Lightbox: React.FC<LightboxProps> = ({ index, onClose, onSwitch }) => {
-  const backdropRef = useRef<HTMLDivElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const prevIdx = useRef<number>(index);
 
-  const mountRef = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return;
-    backdropRef.current = node;
-    const box = node.firstElementChild as HTMLDivElement;
-    boxRef.current = box;
+  React.useEffect(() => {
+    const backdrop = backdropRef.current;
+    const box = boxRef.current;
+    if (!backdrop || !box) return;
 
     gsap.fromTo(
-      node,
+      backdrop,
       { opacity: 0 },
       { opacity: 1, duration: 0.22, ease: "power2.out" }
     );
@@ -100,8 +100,6 @@ const Lightbox: React.FC<LightboxProps> = ({ index, onClose, onSwitch }) => {
     return () => window.removeEventListener("keydown", onKey);
   }, [handleClose, index, onSwitch]);
 
-  const prevIdx = useRef(index);
-
   React.useEffect(() => {
     const img = imgRef.current;
     if (!img || prevIdx.current === index) return;
@@ -123,7 +121,7 @@ const Lightbox: React.FC<LightboxProps> = ({ index, onClose, onSwitch }) => {
 
   return ReactDOM.createPortal(
     <div
-      ref={mountRef}
+      ref={backdropRef}
       onClick={handleClose}
       style={{
         position: "fixed",
@@ -200,6 +198,7 @@ const Lightbox: React.FC<LightboxProps> = ({ index, onClose, onSwitch }) => {
           >
             ✕
           </button>
+
         </div>
 
         <div
